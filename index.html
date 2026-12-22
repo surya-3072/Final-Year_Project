@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustMark | Product Authenticity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"> TRUSTMARK</a>
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#how-it-works">HOW IT WORKS</a>
+      <a href="#support">SUPPORT</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="outline-btn" href="#login" id="navLogin">LOG IN</a>
+      <a class="nav-btn" href="#register" id="navRegister">CREATE ACCOUNT ↗</a>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="intro">
+      <div class="eyebrow"><span></span> PRODUCT CONFIDENCE STARTS HERE</div>
+      <h1 id="heroTitle">VERIFY WITH<br><em>CONFIDENCE.</em></h1>
+      <p id="heroText">Create an account to begin your smarter product authenticity journey.</p>
+      <div class="feature"><span class="shield">✓</span> One place to begin your product verification journey.</div>
+      <div class="art" aria-hidden="true">
+        <div class="ring ring1"></div><div class="ring ring2"></div>
+        <div class="product-card">
+          <div class="card-top">VERIFICATION PREVIEW <span class="dot"></span></div>
+          //<div class="scan-symbol">⌗</div>
+          <div class="card-bottom"><span>PRODUCT ID</span><b>VS-••••-••••</b></div>
+        </div>
+        <span class="tag tag1">AI-POWERED CHECKS</span>
+        <span class="tag tag2">PRODUCT TRUST, REIMAGINED</span>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <!-- REGISTRATION -->
+      <div class="form-view" id="registerView">
+        <div class="form-heading">
+          <span class="form-kicker">GET STARTED</span>
+          <h2>Create account</h2>
+          <p>Enter your details to create your account.</p>
+        </div>
+        <div class="message" id="registerMessage" aria-live="polite"></div>
+        <form id="registerForm" novalidate>
+          <label class="field">
+            <span>EMAIL ADDRESS</span>
+            <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+            <small class="error" id="emailError"></small>
+          </label>
+          <div class="two-column">
+            <label class="field">
+              <span>PASSWORD</span>
+              <div class="password-box">
+                <input type="password" id="regPassword" placeholder="Enter password" autocomplete="new-password">
+                <button type="button" class="show-password" data-target="regPassword">SHOW</button>
+              </div>
+              <small class="hint">Minimum 8 characters, uppercase, lowercase and special character.</small>
+              <small class="error" id="passwordError"></small>
+            </label>
+            <label class="field">
+              <span>CONFIRM PASSWORD</span>
+              <div class="password-box">
+                <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+                <button type="button" class="show-password" data-target="confirmPassword">SHOW</button>
+              </div>
+              <small class="error" id="confirmError"></small>
+            </label>
+          </div>
+          <button class="primary-btn" type="submit">REGISTER <span>→</span></button>
+        </form>
+        <p class="switch-text">Already registered? <a href="#login" class="go-login">Log in</a></p>
+      </div>
+
+      <!-- EMAIL CONFIRMATION -->
+      <div class="form-view hidden" id="confirmView">
+        <div class="form-heading">
+          <span class="form-kicker">VERIFY YOUR EMAIL</span>
+          <h2>Check your inbox</h2>
+          <p>Enter the confirmation code sent to your email address.</p>
+        </div>
+        <div class="message" id="confirmMessage" aria-live="polite"></div>
+        <form id="confirmForm" novalidate>
+          <label class="field">
+            <span>EMAIL ADDRESS</span>
+            <input type="email" id="confirmEmail" placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label class="field">
+            <span>CONFIRMATION CODE</span>
+            <input type="text" id="confirmationCode" placeholder="Enter the code" autocomplete="one-time-code" inputmode="numeric">
+          </label>
+          <button class="primary-btn" type="submit">CONFIRM EMAIL <span>→</span></button>
+        </form>
+        <p class="switch-text"><a href="#register" class="go-register">Back to registration</a></p>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="form-view hidden" id="loginView">
+        <div class="form-heading">
+          <span class="form-kicker">YOUR ACCOUNT</span>
+          <h2>Welcome back</h2>
+          <p>Log in using your registered email address.</p>
+        </div>
+        <div class="message" id="loginMessage" aria-live="polite"></div>
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <span>REGISTERED EMAIL ADDRESS</span>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+            <small class="error" id="loginEmailError"></small>
+          </label>
+          <label class="field">
+            <span>PASSWORD</span>
+            <div class="password-box">
+              <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+              <button type="button" class="show-password" data-target="loginPassword">SHOW</button>
+            </div>
+            <small class="error" id="loginPasswordError"></small>
+          </label>
+          <div class="forgot-row"><a href="#forgot" id="forgotLink">Forgot password?</a></div>
+          <button class="primary-btn" type="submit">LOG IN <span>→</span></button>
+        </form>
+        <p class="switch-text">New to VeriSure? <a href="#register" class="go-register">Create an account</a></p>
+      </div>
+
+      <!-- PASSWORD RECOVERY -->
+      <div class="form-view hidden" id="forgotView">
+        <div class="form-heading">
+          <span class="form-kicker">ACCOUNT RECOVERY</span>
+          <h2>Forgot password?</h2>
+          <p>Enter your registered email address.</p>
+        </div>
+        <div class="message" id="forgotMessage" aria-live="polite"></div>
+        <form id="forgotForm" novalidate>
+          <label class="field">
+            <span>REGISTERED EMAIL ADDRESS</span>
+            <input type="email" id="forgotEmail" placeholder="you@example.com" autocomplete="email">
+          </label>
+          <div class="hidden" id="resetCodeFields">
+            <label class="field">
+              <span>RESET CODE</span>
+              <input type="text" id="resetCode" placeholder="Enter the code" autocomplete="one-time-code" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>NEW PASSWORD</span>
+              <div class="password-box">
+                <input type="password" id="newResetPassword" placeholder="Enter new password" autocomplete="new-password">
+                <button type="button" class="show-password" data-target="newResetPassword">SHOW</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>CONFIRM NEW PASSWORD</span>
+              <div class="password-box">
+                <input type="password" id="resetPasswordConfirmation" placeholder="Re-enter new password" autocomplete="new-password">
+                <button type="button" class="show-password" data-target="resetPasswordConfirmation">SHOW</button>
+              </div>
+            </label>
+          </div>
+          <button class="primary-btn" type="submit" id="forgotSubmitButton">CONTINUE <span>→</span></button>
+        </form>
+        <p class="switch-text"><a href="#login" class="go-login">Back to login</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Home page is intentionally only a placeholder for the next review. -->
+  <section class="home-placeholder hidden" id="homeView">
+    <div class="eyebrow"><span></span> AUTHENTICATION SUCCESSFUL</div>
+    <h1>YOU’RE<br><em>LOGGED IN.</em></h1>
+    <p>The Home Page route is ready. The product verification dashboard will be developed in the next review.</p>
+    <div class="coming-card">
+      <span class="big-check">✓</span>
+      <div><b>Home module — coming next</b><small>Product image upload, QR/serial verification and result display will be added here.</small></div>
+    </div>
+    <button class="outline-dark" id="logoutBtn">LOG OUT</button>
+  </section>
+
+  <footer><span>© 2026 TRUSTMARK</span><span>SMART PRODUCT AUTHENTICITY DETECTION &amp; VERIFICATION</span></footer>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
